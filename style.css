@@ -1,0 +1,30 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+#palavra {
+    letter-spacing: 10px;
+    font-size: 35px;
+}
+
+input {
+    width: 50px;
+    text-align: center;
+    font-size: 20px;
+}
+
+button {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+#mensagem {
+    font-size: 20px;
+    font-weight: bold;
+}
