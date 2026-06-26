@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,23 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<meta charset="UTF-8">
-    
+
     <div class="container">
+
         <h1>Jogo da Forca</h1>
 
         <h2 id="palavra"></h2>
 
-        <p>Letras usadas: <span id="usadas"></span></p>
+        <p>Tentativas restantes:
+            <span id="tentativas">6</span>
+        </p>
 
-        <p>Tentativas restantes: <span id="tentativas">6</span></p>
+        <input
+            type="text"
+            id="letra"
+            maxlength="1"
+            placeholder="Digite uma letra">
 
-        <input type="text" id="letra" maxlength="1">
-        <button id="Jogar">Tentar</button>
+        <button id="Tentar">Tentar</button>
+
+        <button id="NovoJogo">Novo Jogo</button>
+
+        <p>Letras tentadas:</p>
+        <p id="letrasTentadas"></p>
 
         <p id="mensagem"></p>
+
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>

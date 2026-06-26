@@ -11,60 +11,96 @@ const palavras = [
     "CELULAR"
 ];
 
-let palavraSecreta = palavras [Math.floor(Math.random() * palavras.length)];
-
-
-let palavraOculta = [];
-
-for (let i = 0; i < palavraSecreta.length; i++) {
-    palavraOculta.push("_");
-}
-let tentativas = 6;
-let letrasUsadas = [];
+let palavraSecreta;
+let palavraOculta;
+let tentativas;
+let letrasUsadas;
 
 const palavra = document.getElementById("palavra");
 const tentativasTexto = document.getElementById("tentativas");
 const mensagem = document.getElementById("mensagem");
 const letraInput = document.getElementById("letra");
+const letrasTentadas = document.getElementById("letrasTentadas");
 
-palavra.textContent = palavraOculta.join(" ");
+document.getElementById("Tentar").addEventListener("click", Tentar);
+document.getElementById("NovoJogo").addEventListener("click", novoJogo);
 
-document
-    .getElementById("Jogar")
-    .addEventListener("click", jogar);
+function iniciarJogo(){
 
-function jogar() {
+    palavraSecreta = palavras[Math.floor(Math.random() * palavras.length)];
+
+    palavraOculta = [];
+
+    for(let i = 0; i < palavraSecreta.length; i++){
+        palavraOculta.push("_");
+    }
+
+    tentativas = 6;
+    letrasUsadas = [];
+
+    palavra.textContent = palavraOculta.join(" ");
+    tentativasTexto.textContent = tentativas;
+    letrasTentadas.textContent = "";
+    mensagem.textContent = "";
+
+    letraInput.disabled = false;
+    document.getElementById("Tentar").disabled = false;
+}
+
+function Tentar(){
 
     let letra = letraInput.value.toUpperCase();
 
     letraInput.value = "";
 
-    if (letra === "") {
+    if(letra == ""){
+        mensagem.textContent = "Digite uma letra!";
         return;
     }
 
-    
+    if(letrasUsadas.includes(letra)){
+        mensagem.textContent = "Você já tentou essa letra!";
+        return;
+    }
+
+    letrasUsadas.push(letra);
+    letrasTentadas.textContent = letrasUsadas.join(", ");
+
     let acertou = false;
 
-    for (let i = 0; i < palavraSecreta.length; i++) {
+    for(let i = 0; i < palavraSecreta.length; i++){
 
-        if (palavraSecreta[i] === letra) {
+        if(palavraSecreta[i] == letra){
             palavraOculta[i] = letra;
             acertou = true;
         }
+
     }
 
-    if (!acertou) {
+    if(!acertou){
         tentativas--;
-        tentativasTexto.textContent = tentativas;
     }
 
     palavra.textContent = palavraOculta.join(" ");
+    tentativasTexto.textContent = tentativas;
 
-    if (palavraOculta.join("") === palavraSecreta) {
-        mensagem.textContent = "🎉 Você venceu!";
-        
+    if(palavraOculta.join("") == palavraSecreta){
+        mensagem.textContent = " Você venceu!";
+        letraInput.disabled = true;
+        document.getElementById("Jogar").disabled = true;
     }
 
-   
+    if(tentativas == 0){
+        mensagem.textContent = " Você perdeu! A palavra era: " + palavraSecreta;
+        palavra.textContent = palavraSecreta;
+        letraInput.disabled = true;
+        document.getElementById("Jogar").disabled = true;
+    }
+
 }
+
+function novoJogo(){
+    iniciarJogo();
+}
+
+iniciarJogo();
